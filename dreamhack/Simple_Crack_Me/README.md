@@ -34,6 +34,9 @@ import 해서 파일을 들어가본다.
 
 # 2-2. 데이터 흐름 정리
 
+
+![Correct! 문자열 XREF로 찾은 검사 함수](images/ghidra_main.png)
+
 성공 조건은 
 ```c
 local_14 = 0;
