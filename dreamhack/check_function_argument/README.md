@@ -129,6 +129,31 @@ main 디스어셈블리
 # 3. 해결
 
 - Configure and Launch check_function_argument using → gdb, Run command `starti`로 실행
+
+`브레이크포인트(bp) 설정`
+- bp = 프로그램이 그 주소에 도착하면 멈추게 하는 표시
+- 이번 문제는 0x401612(`CALL FUN_004015e2`) 직전에 멈춰야 RDI에 인자가 들어 있음
+
+방법 1. Ghidra에서 찍기
+1. Listing에서 `00401612  CALL FUN_004015e2` 줄 클릭
+2. `K` 키 (또는 우클릭 → Toggle Breakpoint)
+3. 왼쪽 여백에 bp 마커가 생기고, Breakpoints 창에 등록됨
+   - Breakpoints 창 아래 칸(Locations)에도 항목이 생겨야 실제 프로세스에 걸린 것
+   - 안 생기면 동기화(Static Mapping) 안 된 상태 → 방법 2로
+
+방법 2. gdb에서 직접 걸기 (동기화 상관없이 됨)
+```
+b *0x401612
+```
+- `*` 붙이면 함수 이름이 아니라 **주소**에 거는 것
+
+- Terminal에 `Breakpoint 1 at 0x401612` 뜨면 성공
+
+`실행해서 bp까지 가기`
+- `c` (continue) 또는 툴바 초록 ▶(Resume)
+- `Breakpoint 1, 0x0000000000401612 in ?? ()` 뜨면 멈춘 것
+- Dynamic / Listing에서 0x401612 줄이 초록색으로 표시되고, Registers 창 RDI 값이 주소로 바뀜
+
 - Terminal에서
 
 ```
