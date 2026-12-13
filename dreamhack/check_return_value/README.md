@@ -16,11 +16,14 @@ System V AMD64 ABI
 ABI는 함수끼리 주고받는 방식에 대한 약속이다. 컴파일러가 다르거나 라이브러리를 따로 만들었어도 이 약속만 지키면 서로 호출할 수 있다. System V AMD64 ABI는 리눅스·macOS의 64비트 약속이고, Windows는 다른 약속(Microsoft x64)을 쓴다.
 
 1. 인자는 레지스터로 넘김
-인자 순서	            1	        2	3	4	5	6	7번째부터
-정수·포인터	            RDI	        RSI	RDX	RCX	R8	R9	스택
-실수(float/double)	    XMM0 ~ XMM7	        	        스택
 
-2. 리턴값은 RAX
+```
+인자 순서	            1	          2	  3  	4  	5	  6	  7번째부터
+정수·포인터	          RDI	        RSI	RDX	RCX	R8	R9	스택
+실수(float/double)	  XMM0 ~ XMM7	        	          스택
+```
+
+3. 리턴값은 RAX
 
 - 정수/포인터 리턴 -> RAX
 - 실수 리턴 -> XMMO
