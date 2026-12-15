@@ -57,7 +57,6 @@
    - `TypeError: No matching overloads found for ... ExposedField.fset(..., SimState)`
    - Ghidra 스크립트에는 `state`라는 기본 변수(현재 Ghidra 상태)가 이미 있음 → `init_state`로 변경
 
-   ![state 충돌 에러](images/state_error.png)
 
 4. angr 설치
    - Ubuntu 24.04에서는 그냥 `pip install`이 막힘(`externally-managed-environment`) → venv에 설치
@@ -103,9 +102,6 @@ ELF 64-bit LSB executable, x86-64, dynamically linked, stripped
 
 1. Symbol Tree → `Functions` → `entry`
 2. `__libc_start_main` 첫 번째 인자 = `0x400590`
-
-   ![entry에서 main 주소 확인](images/entry_libc_start_main.png)
-
 3. `G` → `400590`으로 이동 → `UndefinedFunction_00400590` / `LAB_00400590`으로 나옴
    - main 주소가 `MOV RDI, 상수`로만 전달돼서 Ghidra가 함수로 인식 못 함
    - 이 상태에서 `L` 누르면 `'Rename Variable' (L) not currently enabled in Decompiler`
@@ -133,8 +129,6 @@ void main(int argc, char **argv)
   FUN_00400830();                              // 전부 통과하면 성공
 }
 ```
-
-![main 디컴파일](images/main_decompile.png)
 
 체크 함수 하나 (`FUN_004027f0`)
 
@@ -164,8 +158,6 @@ JNE   fail              ; 다르면 FUN_00400850(0xff) → 실패
 3. 성공 → `FUN_00400830` (`puts` 후 `exit(0)`)
 4. 실패 → `FUN_00400850` (`printf` 후 `exit(1)`)
 
-![성공 문자열 XREF](images/find_xref.png)
-
 => FIND = `0x400830`, AVOID = `0x400850`
 
 - 성공 문자열을 몰라도 Defined Strings를 훑으면 보임
@@ -175,8 +167,6 @@ JNE   fail              ; 다르면 FUN_00400850(0xff) → 실패
 
 - strncpy는 0x43바이트 복사하지만, 체크 함수들이 실제로 읽는 범위는 따로 확인해야 함
 - `G` → `6042c0` → 바이트마다 붙은 `XREF` 확인 → `0x6042f2`까지만 XREF가 있음
-
-![0x6042c0 XREF 범위](images/key_xref.png)
 
 ```
 0x6042f2 - 0x6042c0 + 1 = 0x33 = 51
@@ -243,8 +233,6 @@ if simgr.found:
 else:
     print("못 찾음")
 ```
-
-![UnbreakableSolver.py](images/solver_script.png)
 
 - 3번 제약 없으면 `\x00`처럼 키보드로 못 치는 문자가 섞여 나올 수 있음
 - 같은 파일을 Ghidra 스크립트(`Tools → UnbreakableSolver`)로도, 터미널(`python3 UnbreakableSolver.py ./unbreakable`)로도 실행 가능
